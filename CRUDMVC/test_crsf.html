@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test CSRF Protection</title>
+        <style>
+        /* (CSS-nya biarin aja, udah bener) */
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; background: #f5f5f5; }
+        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px; }
+        .test-section { margin: 20px 0; padding: 15px; background: #f9f9f9; border-left: 4px solid #007bff; }
+        .alert { padding: 15px; margin: 15px 0; border-radius: 4px; }
+        .alert-info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        .alert-warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .btn { display: inline-block; padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 4px; border: none; cursor: pointer; margin: 5px; }
+        .btn-danger { background: #dc3545; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🔒 Test CSRF Protection - Week 7</h2>
+        <div class="alert alert-info">
+            <strong>ℹ️ Informasi:</strong> Halaman ini untuk testing apakah CSRF Protection sudah berfungsi.
+        </div>
+
+            <div class="test-section">
+            <h3>✅ Test 1: Form DENGAN CSRF Token</h3>
+            <p>(Tes ini butuh token valid dari form tambah, abaikan dulu)</p>
+
+                        <form action="http://localhost/CRUDMVC/public/index.php?action=tambah" method="POST">
+                <input type="hidden" name="csrf_token" value="TOKEN_VALID_PALSU">
+                <input type="text" name="nama_kegiatan" value="Test CSRF Valid" required><br><br>
+                <select name="tipe_kegiatan" required><option value="Workshop">Workshop</option></select><br><br>
+                <input type="date" name="tanggal" value="2025-11-15" required><br><br>
+                <input type="text" name="lokasi" value="Test Location" required><br><br>
+                <input type="text" name="penanggung_jawab" value="Admin" required><br><br>
+                <button type="submit" class="btn">Submit (Dengan Token)</button>
+            </form>
+        </div>
+
+                <div class="test-section">
+            <h3>❌ Test 2: Form TANPA CSRF Token</h3>
+            <p>Form ini <strong>harus gagal</strong> dan redirect dengan error message.</p>
+            <div class="alert alert-warning">
+                ⚠️ <strong>Warning:</strong> Form ini sengaja tidak memiliki CSRF token!
+            </div>  
+                        <form action="http://localhost/CRUDMVC/public/?action=tambah" method="POST">
+                                <input type="text" name="nama_kegiatan" value="Test CSRF Invalid" required><br><br>
+                <select name="tipe_kegiatan" required><option value="Workshop">Workshop</option></select><br><br>
+                <input type="date" name="tanggal" value="2025-11-15" required><br><br>
+                <input type="text" name="lokasi" value="Test Location" required><br><br>
+                <input type="text" name="penanggung_jawab" value="Hacker" required><br><br>
+                <button type="submit" class="btn btn-danger">Submit (Tanpa Token - Harus Gagal)</button>
+            </form>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <a href="public/index.php" class="btn">← Kembali ke Data Kegiatan</a>
+        </div>
+    </div>
+</body>
+</html>
